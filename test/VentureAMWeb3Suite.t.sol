@@ -190,9 +190,11 @@ contract VentureAMWeb3SuiteTest {
 
 
 
+        bytes32 reason = sha256("SUPERSEDED");
+
         vm.prank(OPS_ISSUER);
 
-        registry.revokeRecord(DOC_001, sha256("SUPERSEDED"));
+        registry.revokeRecord(DOC_001, reason);
 
 
 
@@ -202,11 +204,13 @@ contract VentureAMWeb3SuiteTest {
 
 
 
+        bytes32 reasonAgain = sha256("AGAIN");
+
         vm.prank(OPS_ISSUER);
 
         vm.expectRevert(abi.encodeWithSelector(VentureAMWeb3Registry.AlreadyRevoked.selector, DOC_001));
 
-        registry.revokeRecord(DOC_001, sha256("AGAIN"));
+        registry.revokeRecord(DOC_001, reasonAgain);
 
 
 
@@ -224,11 +228,13 @@ contract VentureAMWeb3SuiteTest {
 
 
 
+        bytes32 doc002 = sha256("DOC-002");
+
         vm.prank(OPS_ISSUER);
 
         vm.expectRevert(VentureAMWeb3Registry.ContractPaused.selector);
 
-        registry.anchorRecord(sha256("DOC-002"), NS_CERTS, CAT_DOC);
+        registry.anchorRecord(doc002, NS_CERTS, CAT_DOC);
 
     }
 
@@ -248,9 +254,11 @@ contract VentureAMWeb3SuiteTest {
 
 
 
+        bytes32 batchTag = sha256("BATCH-TEST");
+
         vm.prank(OPS_ISSUER);
 
-        registry.anchorMerkleRoot(root, NS_CERTS, sha256("BATCH-TEST"), 2);
+        registry.anchorMerkleRoot(root, NS_CERTS, batchTag, 2);
 
         require(registry.totalBatches() == 1, "totalBatches mismatch");
 
