@@ -56,15 +56,21 @@ contract VentureAMWeb3SuiteTest {
 
 
 
-    bytes32 private constant NS_CERTS = sha256("VENTUREAM_CERTS");
+    bytes32 private NS_CERTS;
 
-    bytes32 private constant CAT_DOC = sha256("DOCUMENT_PROOF");
+    bytes32 private CAT_DOC;
 
-    bytes32 private constant DOC_001 = sha256("VENTUREAM-TESTNET-DOC-001");
+    bytes32 private DOC_001;
 
 
 
     function setUp() public {
+
+        NS_CERTS = sha256("VENTUREAM_CERTS");
+
+        CAT_DOC = sha256("DOCUMENT_PROOF");
+
+        DOC_001 = sha256("VENTUREAM-TESTNET-DOC-001");
 
         vm.warp(1_798_500_000);
 
