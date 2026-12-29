@@ -118,6 +118,8 @@ contract NusaTokenVesting {
 
     uint64 public revokedAt;
 
+    uint256 public vestedAtRevocation;
+
     uint256 private _locked = 1;
 
 
@@ -240,19 +242,23 @@ contract NusaTokenVesting {
 
     function vestedAmount(uint64 timestamp) public view returns (uint256) {
 
+        if (revoked) {
+
+            return vestedAtRevocation;
+
+        }
+
         uint256 totalAllocation = token.balanceOf(address(this)) + released;
 
-        uint64 effectiveTime = (revoked && timestamp > revokedAt) ? revokedAt : timestamp;
 
 
-
-        if (effectiveTime < cliffEnd()) {
+        if (timestamp < cliffEnd()) {
 
             return 0;
 
         }
 
-        if (effectiveTime >= vestingEnd()) {
+        if (timestamp >= vestingEnd()) {
 
             return totalAllocation;
 
@@ -260,7 +266,7 @@ contract NusaTokenVesting {
 
 
 
-        uint256 elapsedSinceCliff = uint256(effectiveTime - cliffEnd());
+        uint256 elapsedSinceCliff = uint256(timestamp - cliffEnd());
 
         return (totalAllocation * elapsedSinceCliff) / uint256(vestingDuration);
 
@@ -331,6 +337,8 @@ contract NusaTokenVesting {
         revoked = true;
 
         revokedAt = nowTs;
+
+        vestedAtRevocation = vested;
 
 
 
